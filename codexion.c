@@ -6,7 +6,7 @@
 /*   By: fsalinas <fsalinas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 19:57:34 by fsalinas          #+#    #+#             */
-/*   Updated: 2026/11/27 19:30:53 by fsalinas         ###   ########.fr       */
+/*   Updated: 2026/11/30 21:19:32 by fsalinas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,18 +27,18 @@
 
 //You must implement a priority queue (heap) for FIFO/EDF scheduling (no standard library priority queue may be used).
 
-pthread_create	Crear coders y monitor
-pthread_mutex_lock	Proteger información compartida
-pthread_mutex_unlock	Terminar una sección crítica
-pthread_cond_wait	Esperar cambios en los recursos
-pthread_cond_timedwait	Esperar cooldowns o deadlines
-pthread_cond_signal	Notificar a un thread
-pthread_cond_broadcast	Notificar a todos los threads que esperan en esa condición
-pthread_join	Esperar la terminación de los threads
+// pthread_create	Crear coders y monitor
+// pthread_mutex_lock	Proteger información compartida
+// pthread_mutex_unlock	Terminar una sección crítica
+// pthread_cond_wait	Esperar cambios en los recursos
+// pthread_cond_timedwait	Esperar cooldowns o deadlines
+// pthread_cond_signal	Notificar a un thread
+// pthread_cond_broadcast	Notificar a todos los threads que esperan en esa condición
+// pthread_join	Esperar la terminación de los threads
 
-[ ] Parsing y validación de argumentos
-[ ] Definición de estructuras
-[ ] Inicialización de recursos
+[OK] Parsing y validación de argumentos
+[OK] Definición de estructuras
+[OK] Inicialización de recursos
 [ ] Creación de threads
 [ ] Ciclo de trabajo de cada coder
 [ ] Asignación segura de dongles
