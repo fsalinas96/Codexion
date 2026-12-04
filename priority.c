@@ -6,12 +6,15 @@
 /*   By: fsalinas <fsalinas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 15:51:17 by fsalinas          #+#    #+#             */
-/*   Updated: 2026/11/30 15:51:19 by fsalinas         ###   ########.fr       */
+/*   Updated: 2026/12/04 23:43:52 by fsalinas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int ft_priority()
+#include "codexion.h"
+
+int ft_priority(t_coder *a, t_coder *b)
 {
+	
 	if (!ft_strcmp(a->exec->config.scheduler, "edf"))
 	{
 		if (a->deadline < b->deadline)

@@ -6,7 +6,7 @@
 /*   By: fsalinas <fsalinas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 15:51:47 by fsalinas          #+#    #+#             */
-/*   Updated: 2026/11/30 20:24:46 by fsalinas         ###   ########.fr       */
+/*   Updated: 2026/12/02 22:22:45 by fsalinas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,24 +88,50 @@ int init_exec(t_exec *exec)
     }
    return(1); 
 }
-
-void *routine(void *arg)
+static void *routine(void *arg)
 {
-	int a;
+	t_coder *a;
 
-	a = *(int *)arg;
-    printf("Thread of coder %d initialized!\n", a);
+	a = (t_coder *)arg;
+    while(a->n_compiles < a->exec->config.compiles_req)
+    {
+        if (!take_dongles(a))
+        {
+            
+        }
+        printf("%ld %d is compiling\n", get_time() - a->exec->start_time, a->id);
+        usleep(a->exec->config.t_compile * 1000);
+        release_dongles(a);
+        a->n_compiles++;
+        if (a->n_compiles < a->exec->config.compiles_req)
+        {
+            printf("%ld %d is debugging\n", get_time() - a->exec->start_time, a->id);
+            usleep(a->exec->config.t_debug * 1000);
+            printf("%ld %d is refactoring\n", get_time() - a->exec->start_time, a->id);
+            usleep(a->exec->config.t_refactor * 1000);
+        }
+    }
     return (NULL);
 }
 
 int init_threads(t_exec *exec)
 {
     int i;
-
+    int thread_error;
+    
     i = 0;
     while (exec->config.n_coders > i)
     {
-        pthread_create(&exec->coder[i].thread, NULL, routine, &exec->coder[i].id);
+        thread_error = pthread_create(&exec->coder[i].thread, NULL, routine, &exec->coder[i]);
+        if (thread_error != 0)
+        {
+            while (i > 0)
+            {
+                pthread_join(exec->coder[i-1].thread, NULL);
+                i--;
+            }
+            return(0);
+        }
         i++;
     }
     return(1);

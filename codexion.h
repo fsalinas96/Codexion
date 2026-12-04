@@ -6,13 +6,15 @@
 /*   By: fsalinas <fsalinas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:14:32 by fsalinas          #+#    #+#             */
-/*   Updated: 2026/11/30 21:20:15 by fsalinas         ###   ########.fr       */
+/*   Updated: 2026/12/04 23:43:58 by fsalinas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <pthread.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <sys/time.h>
+#include <time.h>
 
 typedef struct s_exec t_exec;
 typedef struct s_coder t_coder;
@@ -69,9 +71,36 @@ typedef struct s_exec
 	pthread_t		monitor;
 }	t_exec;
 
+typedef struct timespec t_time;
 
+// CODEXION
+int	join_thread(t_exec *exec);
+int	main(int argc, char **argv);
 
+// DONGLES
+int	take_dongles(t_coder *coder);
+void	release_dongles(t_coder *coder);
 
+// EXTRAS
+void	ft_clean(t_exec *exec);
+long	get_time(void);
+
+// HEAP
+void heap_swap(t_scheduler *scheduler, int i, int j);
+
+// INITS
+int init_coders(t_exec *exec);
+int	init_dongles(t_exec *exec);
+int init_scheduler(t_exec *exec);
+int init_exec(t_exec *exec);
+int init_threads(t_exec *exec);
+
+// PARSER
 int	ft_atoi(const char *nptr);
-int parser(int argc, char **argv, t_config *args);
 int	ft_strcmp(char *s1, char *s2);
+int	is_number(char *str);
+int	is_valid_input(t_config *args);
+int parser(int argc, char **argv, t_config *args);
+
+// PRIORITY
+int ft_priority(t_coder *a, t_coder *b);
