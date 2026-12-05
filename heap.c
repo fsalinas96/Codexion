@@ -12,14 +12,13 @@
 
 #include "codexion.h"
 
-
 /*Función	Responsabilidad
-heap_swap()	Intercambiar dos punteros del array.
-sift_up()	Subir un elemento hasta su posición correcta.
-sift_down()	Bajar un elemento hasta su posición correcta.
-heap_push()	Insertar un coder en la cola.
-heap_pop()	Retirar al coder con mayor prioridad.
-heap_peek()	Consultar quién tiene mayor prioridad.*/
+--heap_swap()	Intercambiar dos punteros del array.
+--sift_up()	Subir un elemento hasta su posición correcta.
+--sift_down()	Bajar un elemento hasta su posición correcta.
+--heap_push()	Insertar un coder en la cola.
+--heap_pop()	Retirar al coder con mayor prioridad.
+--heap_peek()	Consultar quién tiene mayor prioridad.*/
 
 void heap_swap(t_scheduler *scheduler, int i, int j)
 {
@@ -67,5 +66,25 @@ void sift_down(t_scheduler *scheduler, int i)
 
 int heap_push(t_scheduler *scheduler, t_coder *coder)
 {
-	
+	if (scheduler->max_queue <= scheduler->queue)
+		return (0);
+	scheduler->coder_in_q[scheduler->queue] = coder;
+	scheduler->queue++;
+	sift_up(scheduler, scheduler->queue - 1);
+	return(1);
+}
+
+t_coder *heap_pop(t_scheduler *scheduler)
+{
+	t_coder *temp;
+
+	if (scheduler->queue == 0)
+		return (NULL);
+	temp = scheduler->coder_in_q[0];
+	scheduler->coder_in_q[0] = scheduler->coder_in_q[scheduler->queue - 1];
+	scheduler->queue--;
+	if (scheduler->queue == 0 || scheduler->queue == 1)
+		return (temp);
+	sift_down(scheduler, 0);
+	return(temp);
 }

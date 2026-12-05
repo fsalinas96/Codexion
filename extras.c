@@ -29,8 +29,9 @@ long	get_time(void)
 	gettimeofday(&now, NULL);
 	return (now.tv_sec * 1000L + now.tv_usec / 1000L);
 }
-
-int	main(void)
+t_coder *heap_peek(t_scheduler *scheduler)
 {
-	printf("%d\n", ft_atoi("zzzzz"));
+	if (scheduler->queue == 0)
+		return (NULL);
+	return(scheduler->coder_in_q[0]);
 }

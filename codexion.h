@@ -84,9 +84,15 @@ void	release_dongles(t_coder *coder);
 // EXTRAS
 void	ft_clean(t_exec *exec);
 long	get_time(void);
+t_coder *heap_peek(t_scheduler *scheduler);
 
 // HEAP
 void heap_swap(t_scheduler *scheduler, int i, int j);
+void sift_up(t_scheduler *scheduler, int i);
+void sift_down(t_scheduler *scheduler, int i);
+int heap_push(t_scheduler *scheduler, t_coder *coder);
+t_coder *heap_pop(t_scheduler *scheduler);
+
 
 // INITS
 int init_coders(t_exec *exec);
